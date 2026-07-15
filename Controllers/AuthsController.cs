@@ -31,5 +31,19 @@ namespace loginRegisterJWT.Controllers
             return Ok(result);
 
         }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> loginAsync([FromBody] tokenREquestModel model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+            var result = await _authServic.GetTokenAsync(model);
+
+            if (!result.isAuth)
+                return BadRequest(result.message);
+
+            return Ok(result);
+
+        }
     }
 }

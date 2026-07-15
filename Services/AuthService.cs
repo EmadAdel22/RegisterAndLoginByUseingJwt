@@ -21,6 +21,9 @@ namespace loginRegisterJWT.Services
 
 
         }
+
+      
+
         public async Task<AuthMOdel> RegisterAsync(registerModel model)
         {
             if (await _userManager.FindByEmailAsync(model.Email) is not null)
@@ -55,7 +58,31 @@ namespace loginRegisterJWT.Services
             };
         }
 
-            private async Task<JwtSecurityToken> CreateJwtToken(AplicationUser user)
+        public async Task<AuthMOdel> GetTokenAsync(tokenREquestModel model)
+        {
+            var authModel = new AuthMOdel();
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user is null || !await _userManager.CheckPasswordAsync(user, model.Password))
+            {
+                authModel.message = "Email or Password is incorrect!";
+                return authModel;
+            }
+
+            var jwtSecurityToken = await CreateJwtToken(user);
+            var rolesList = await _userManager.GetRolesAsync(user);
+
+            authModel.isAuth = true;
+            authModel.token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken);
+            authModel.email = user.Email;
+            authModel.username = user.UserName;
+            authModel.expiration = jwtSecurityToken.ValidTo;
+            authModel.roles = rolesList.ToList();
+
+            return authModel;
+        }
+        private async Task<JwtSecurityToken> CreateJwtToken(AplicationUser user)
         {
             var userClaims = await _userManager.GetClaimsAsync(user);
             var roles = await _userManager.GetRolesAsync(user);
