@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "loginRegisterJWT.Controllers.AuthController",
+    "Method": "RegisterAsync",
+    "RelativePath": "api/Auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "loginRegisterJWT.models.registerModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
